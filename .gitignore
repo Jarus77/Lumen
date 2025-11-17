@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Flask
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Uploads - Large video files
+backend/uploads/videos/*.mov
+backend/uploads/videos/*.mp4
+backend/uploads/videos/*.avi
+backend/uploads/videos/*.webm
+backend/uploads/videos/*.mkv
+
+# Keep thumbnails (they're small)
+!backend/uploads/thumbnails/
+
+# Logs
+*.log
+logs/
