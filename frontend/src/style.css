@@ -1,0 +1,668 @@
+/* style.css - Global Styles - EXACT Flask Design Specifications */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === FLASK DESIGN SYSTEM - CSS CUSTOM PROPERTIES === */
+:root {
+  /* Primary Colors */
+  --flask-bg: #0A0A0A;
+  --flask-surface: #1A1A1A;
+  --flask-surface-elevated: rgba(255, 255, 255, 0.05);
+
+  /* Accent Colors */
+  --flask-green-done: #4ADE80;
+  --flask-red-important: #FB7185;
+  --flask-purple-tag: #A78BFA;
+  --flask-blue-tag: #60A5FA;
+
+  /* Text Colors */
+  --flask-text-primary: #FFFFFF;
+  --flask-text-secondary: rgba(255, 255, 255, 0.6);
+  --flask-text-muted: rgba(255, 255, 255, 0.4);
+
+  /* Canvas */
+  --flask-canvas-dots: rgba(255, 255, 255, 0.03);
+  --flask-canvas-grid: rgba(255, 255, 255, 0.05);
+
+  /* Spacing (4px base unit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --heading-lg: 18px;
+  --heading-md: 16px;
+  --heading-sm: 14px;
+  --body-lg: 15px;
+  --body-md: 14px;
+  --body-sm: 13px;
+  --mono: 13px;
+
+  /* Animations */
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+}
+
+/* === BASE RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--flask-bg);
+  color: var(--flask-text-primary);
+  font-size: var(--body-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === SCROLLBAR STYLING === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* === SMOOTH TRANSITIONS === */
+button, a, input, textarea, select {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+/* === FOCUS STATES (EXACT Flask specs: 2px ring, brand color) === */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+  border-color: #60A5FA;
+}
+
+/* Enhanced hover states for interactive elements */
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* === CUSTOM COMPONENT STYLES === */
+
+/* Flask Card - Used for comment cards and modals */
+@layer components {
+  .flask-card {
+    @apply bg-gray-800 rounded-flask-lg border border-gray-700 shadow-flask-card;
+    @apply transition-all duration-300;
+  }
+
+  .flask-card:hover {
+    @apply shadow-flask-card-hover border-gray-600;
+  }
+
+  /* Flask Button Primary */
+  .flask-btn-primary {
+    @apply px-4 py-2 bg-flask-blue hover:bg-blue-600 text-white rounded-lg;
+    @apply font-medium transition-all duration-200;
+    @apply shadow-flask-sm hover:shadow-flask-md;
+  }
+
+  /* Flask Button Secondary */
+  .flask-btn-secondary {
+    @apply px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg;
+    @apply font-medium transition-all duration-200;
+  }
+
+  /* Flask Input */
+  .flask-input {
+    @apply w-full px-4 py-3 bg-gray-800 text-white rounded-lg;
+    @apply border border-gray-700 focus:border-flask-blue;
+    @apply placeholder-gray-500 transition-all duration-200;
+  }
+
+  /* Flask Textarea */
+  .flask-textarea {
+    @apply flask-input resize-none;
+  }
+}
+
+/* === GRADIENT OVERLAYS === */
+.gradient-overlay-top {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+}
+
+.gradient-overlay-bottom {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+}
+
+/* === COMMENT CONNECTOR LINES === */
+.comment-connector {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: comment-connect 1s ease-out forwards;
+}
+
+/* === TIMELINE MARKER STYLES === */
+.timeline-marker {
+  @apply absolute top-0 bottom-0 cursor-pointer;
+  @apply transition-all duration-300;
+}
+
+.timeline-marker:hover {
+  @apply scale-110;
+}
+
+.timeline-marker-dot {
+  @apply absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2;
+  @apply w-3 h-3 rounded-full border-2 border-white;
+  @apply shadow-lg transition-all duration-300;
+}
+
+.timeline-marker:hover .timeline-marker-dot {
+  @apply w-4 h-4;
+}
+
+/* === PLAYHEAD STYLES === */
+.playhead {
+  @apply absolute top-0 bottom-0 w-0.5 z-10;
+  @apply transition-all duration-100;
+}
+
+.playhead-handle {
+  @apply absolute -top-1 left-1/2 transform -translate-x-1/2;
+  @apply w-3 h-3 rounded-full border-2 border-white shadow-lg;
+}
+
+/* === TAG PILL STYLES === */
+.tag-pill {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full;
+  @apply text-xs font-medium text-white;
+  @apply transition-all duration-200;
+  @apply shadow-flask-sm hover:shadow-flask-md;
+}
+
+/* === AVATAR STYLES === */
+.flask-avatar {
+  @apply w-8 h-8 rounded-full flex items-center justify-center;
+  @apply text-xs font-bold border-2 border-black;
+  @apply bg-gradient-to-br from-flask-blue to-flask-purple;
+  @apply transition-all duration-200;
+}
+
+.flask-avatar:hover {
+  @apply scale-110 shadow-flask-glow-blue;
+}
+
+/* === MODAL BACKDROP === */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/75 backdrop-blur-sm z-50;
+  @apply flex items-center justify-center p-4;
+  animation: fade-in 0.2s ease-out;
+}
+
+.modal-content {
+  @apply bg-gray-900 rounded-flask-xl p-6;
+  @apply border border-gray-700 shadow-flask-xl;
+  @apply max-w-md w-full;
+  animation: fade-in-scale 0.3s ease-out;
+}
+
+/* === FLOATING ACTION BUTTON === */
+.fab {
+  @apply w-14 h-14 rounded-full shadow-flask-lg;
+  @apply flex items-center justify-center;
+  @apply transition-all duration-300;
+  @apply hover:scale-110 hover:shadow-flask-xl;
+}
+
+/* === RECORDING INDICATOR === */
+.recording-indicator {
+  @apply w-3 h-3 bg-red-500 rounded-full;
+  animation: recording-pulse 1.5s ease-in-out infinite;
+}
+
+/* === DOT GRID BACKGROUND (EXACT Flask specs: 2px dots, 24px grid) === */
+.canvas-dot-grid {
+  background-color: var(--flask-bg);
+  background-image: radial-gradient(circle, var(--flask-canvas-dots) 2px, transparent 2px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+
+/* === UTILITY CLASSES === */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* === HOVER GLOW EFFECTS === */
+.hover-glow-blue:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.hover-glow-pink:hover {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+.hover-glow-purple:hover {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+/* === GRADIENT BORDERS === */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+              linear-gradient(135deg, #EC4899, #F97316, #3B82F6) border-box;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+
+/* === LOADING SPINNER === */
+.loading-spinner {
+  @apply inline-block animate-spin rounded-full;
+  @apply border-2 border-gray-700 border-t-flask-blue;
+}
+
+/* === TOAST NOTIFICATIONS (for future) === */
+.toast {
+  @apply fixed bottom-6 right-6 z-100;
+  @apply bg-gray-900 text-white px-6 py-4 rounded-flask-lg;
+  @apply border border-gray-700 shadow-flask-xl;
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* === SELECTION STYLING === */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: white;
+}
+
+/* === ACCESSIBILITY === */
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 1em;
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-to-main:focus {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 1em;
+}
+
+/* High contrast focus indicators */
+:focus-visible {
+  outline: 3px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+/* WCAG AA Contrast Improvements */
+/* Ensure all text meets minimum contrast ratio of 4.5:1 for normal text, 3:1 for large text */
+
+/* Improved contrast for gray text */
+.text-gray-400 {
+  color: rgba(255, 255, 255, 0.7) !important; /* Improved from 0.4 */
+}
+
+.text-gray-500 {
+  color: rgba(255, 255, 255, 0.6) !important; /* Improved from 0.5 */
+}
+
+/* Improved contrast for muted text */
+.text-gray-600 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Ensure minimum contrast for placeholder text */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important; /* WCAG AA minimum */
+  opacity: 1;
+}
+
+/* Improve disabled state visibility */
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.6 !important; /* Improved from 0.4 or 0.5 */
+  cursor: not-allowed;
+}
+
+/* Ensure sufficient contrast for links */
+a {
+  color: #60A5FA; /* WCAG AA compliant blue */
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #93C5FD; /* Lighter blue on hover */
+}
+
+a:visited {
+  color: #A78BFA; /* Purple for visited links */
+}
+
+/* === RESPONSIVE BREAKPOINTS (EXACT Flask specs) === */
+
+/* Desktop (default) - Video: 60%, Canvas: 40% side-by-side */
+@media (min-width: 1200px) {
+  .flask-layout-desktop {
+    display: grid;
+    grid-template-columns: 60% 40%;
+  }
+}
+
+/* Tablet - Video: 100%, Canvas below */
+@media (max-width: 1199px) and (min-width: 769px) {
+  /* Comment cards - Responsive sizing for tablet */
+  .comment-card {
+    width: 320px !important;
+    max-width: 400px !important;
+  }
+
+  /* Timeline - Scrollable with touch support */
+  .timeline-ruler {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Canvas - Better spacing for tablet */
+  .canvas-content {
+    min-width: 100%;
+    padding-right: 40px;
+  }
+
+  /* Header - Compact buttons for tablet */
+  .flex.items-center.justify-between.px-8 button {
+    padding: 10px 16px !important;
+    font-size: 14px;
+  }
+
+  /* Filter sidebar - Narrower on tablet */
+  .filter-sidebar {
+    width: 320px !important;
+  }
+
+  /* Video player - Responsive height */
+  .video-player-container {
+    max-height: 45vh;
+  }
+
+  /* Touch-friendly tap targets */
+  button, a, .cursor-pointer {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
+/* Desktop - Optimal layout and scaling */
+@media (min-width: 1200px) {
+  /* Prevent controls from overlapping on narrow windows */
+  .flex.items-center.gap-3 {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Canvas - Maximum width for large screens */
+  .canvas-content {
+    max-width: 4000px;
+  }
+
+  /* Comment cards - Optimal size */
+  .comment-card {
+    width: 320px;
+  }
+
+  /* Filter sidebar - Fixed width */
+  .filter-sidebar {
+    width: 320px;
+  }
+
+  /* Header buttons - Consistent sizing */
+  .flex.items-center.justify-between.px-8 button {
+    min-width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Ultra-wide screens (>1920px) */
+@media (min-width: 1920px) {
+  /* Comment cards - Slightly larger */
+  .comment-card {
+    width: 360px;
+  }
+
+  /* Canvas - Extra padding */
+  .canvas-content {
+    padding: 40px;
+  }
+
+  /* Timeline - Better spacing */
+  .timeline-ruler {
+    padding: 0 40px;
+  }
+}
+
+/* Mobile - Stack all vertically, timeline scrollable */
+@media (max-width: 768px) {
+  /* Comment cards - full width and scrollable */
+  .comment-card {
+    width: 280px !important;
+    max-width: calc(100vw - 32px) !important;
+    min-width: 280px !important;
+  }
+
+  /* Timeline enhancements for mobile */
+  .timeline-ruler {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  /* Larger touch targets for mobile (Apple HIG: min 44x44pt) */
+  button, a, .cursor-pointer {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px !important;
+  }
+
+  /* Comment input - Fixed with keyboard padding */
+  input[placeholder="Leave your comment..."],
+  input[placeholder="Add your reply.."] {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 14px 16px !important;
+  }
+
+  /* Fixed comment input bottom padding for keyboard */
+  .fixed.bottom-0 {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  /* Modal dialogs - Convert to bottom sheets on mobile */
+  .modal-backdrop .modal-content,
+  .fixed.inset-0 > div {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0 !important;
+    transform: none !important;
+    animation: slide-up 0.3s ease-out;
+  }
+
+  /* Filter sidebar - Fullscreen on mobile */
+  .filter-sidebar-mobile {
+    width: 100vw !important;
+    height: 100vh !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+
+  /* Timeline markers - Larger tap targets */
+  .marker-single,
+  .marker-badge {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    touch-action: manipulation;
+  }
+
+  /* Remove hover effects on mobile (use tap states) */
+  *:hover {
+    transform: none !important;
+  }
+
+  /* Active/tap states instead of hover */
+  button:active,
+  .cursor-pointer:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  /* Safe area insets for iPhone notch */
+  .timeline-ruler {
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
+  }
+
+  /* Reduced canvas zoom for better mobile performance */
+  .canvas-content {
+    transform: scale(0.85) !important;
+    transform-origin: top left;
+  }
+
+  /* Mobile-optimized comment cards */
+  .draggable-canvas-timeline {
+    touch-action: pan-x pan-y;
+  }
+
+  /* Header adjustments for mobile */
+  .flex.items-center.justify-between.px-8 {
+    padding: 12px 16px !important;
+    flex-wrap: wrap;
+  }
+
+  /* Video player - Maintain aspect ratio */
+  .video-player-container {
+    max-height: 40vh !important;
+  }
+
+  /* Tooltip disabled on mobile (prevents accidental triggers) */
+  .tooltip-fade-enter-active {
+    display: none;
+  }
+}
+
+/* Mobile landscape orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .video-player-container {
+    max-height: 50vh !important;
+  }
+
+  .fixed.bottom-0 {
+    position: relative !important;
+  }
+}
+
+/* Slide-up animation for bottom sheets */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide up transition for bulk actions toolbar */
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translate(-50%, 20px);
+}
+
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+}

@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: flask-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - ./backend/instance:/app/instance
+      - ./backend/uploads:/app/uploads
+    environment:
+      - FLASK_ENV=development
+      - DATABASE_URL=sqlite:///flask_app.db
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: flask-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    restart: unless-stopped
+
+  # Uncomment for PostgreSQL in production
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: flask-postgres
+  #   environment:
+  #     POSTGRES_DB: flask_db
+  #     POSTGRES_USER: flask_user
+  #     POSTGRES_PASSWORD: flask_pass
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:
