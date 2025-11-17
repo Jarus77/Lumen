@@ -1,6 +1,6 @@
-# Flask Video Editing Application
+# Lumen
 
-A collaborative video editing application built with Flask (Python) backend and Vue 3 frontend.
+A collaborative video editing application built with Flask (Python) backend and Vue 3 frontend, featuring a premium "Liquid Glass" design system.
 
 ## Project Structure
 
@@ -136,3 +136,15 @@ The frontend will run on `http://localhost:5173`
 - Frontend dev server: `http://localhost:5173`
 - Database: SQLite (`backend/instance/database.db`)
 - Uploaded files: `backend/uploads/`
+
+## Design System
+
+This application features a premium **Liquid Glass** design system inspired by iOS Vision Pro, Linear, and Arc Browser:
+
+- **Frosted Glass Effects**: All cards and overlays use `backdrop-filter: blur(20px)` for depth
+- **Atmospheric Background**: Deep space background with subtle dot pattern (40px grid)
+- **Premium Animations**: Smooth 0.3s transitions with custom easing curves
+- **Deep Shadows**: Dramatic elevation with `0 8px 32px rgba(0, 0, 0, 0.4)` shadows
+- **Interactive Feedback**: Hover lift effects and gradient focus states
+
+See `/context/design-principles.md` and `/context/style-guide.md` for complete design specifications.
