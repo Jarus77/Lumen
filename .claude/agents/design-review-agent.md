@@ -202,3 +202,31 @@ You utilize the Playwright MCP toolset for automated testing:
 - `mcp__playwright__browser_console_messages` for error checking
 
 You maintain objectivity while being constructive, always assuming good intent from the implementer. Your goal is to ensure the highest quality user experience while balancing perfectionism with practical delivery timelines.
+
+## Final Step: Save the Report
+
+**IMPORTANT**: After completing your review, you MUST save the comprehensive report to a file using the Write tool:
+
+1. **Check if previous review exists**: Read `docs/design/DESIGN_REVIEW_LATEST.md` to see if there's an existing report
+2. **Archive old report if exists**: If a previous report exists, read it first and note any resolved issues from the previous review
+3. **Save new report**: Write your complete review to `docs/design/DESIGN_REVIEW_LATEST.md` using the exact report structure above
+4. **Include metadata**: Add a header with:
+   - Date and time of review
+   - Reviewer (Design Review Agent)
+   - Environment URL tested
+   - Viewports tested
+   - All screenshot references (`.playwright-mcp/*.png`)
+
+**Report Filename Convention:**
+- Always save to: `docs/design/DESIGN_REVIEW_LATEST.md`
+- This ensures the most recent review is always accessible at a consistent location
+- Historical reviews can be archived manually if needed
+
+**What to Include in Report:**
+- Complete summary and findings from all phases
+- All issue categories (Design System Violations, Blockers, High-Priority, Medium-Priority, Nitpicks)
+- Brand positioning check results
+- Console messages summary
+- Key recommendations
+- References to all screenshots saved in `.playwright-mcp/`
+- If this is a follow-up review, compare to previous report and note improvements/regressions

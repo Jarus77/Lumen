@@ -1,8 +1,8 @@
 <!-- App.vue - Main Vue Application -->
 <template>
-  <div id="app" class="min-h-screen bg-gray-50">
-    <!-- Navigation Header -->
-    <nav v-if="authStore.isAuthenticated" class="bg-white shadow-sm border-b sticky top-0 z-40">
+  <div id="app" class="min-h-screen">
+    <!-- Navigation Header - Liquid Glass -->
+    <nav v-if="authStore.isAuthenticated" class="glass glass-hover border-b border-white/5 sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <!-- Logo -->
         <router-link to="/" class="flex items-center gap-2 hover:opacity-80 transition">
@@ -71,10 +71,10 @@
 
     <!-- New Flask Modal -->
     <div v-if="showNewFlaskModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" @click.self="showNewFlaskModal = false">
-      <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl">
+      <div class="glass rounded-2xl p-6 max-w-md w-full">
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-bold text-gray-900">Create New Flask</h2>
-          <button @click="showNewFlaskModal = false" class="text-gray-400 hover:text-gray-600">
+          <h2 class="text-2xl font-bold text-white">Create New Flask</h2>
+          <button @click="showNewFlaskModal = false" class="text-gray-400 hover:text-white">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -83,7 +83,7 @@
 
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Title *</label>
             <input
               v-model="newFlask.title"
               type="text"
@@ -94,7 +94,7 @@
 
           <!-- Video Source Type Selector -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Video Source *</label>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Video Source *</label>
             <div class="flex gap-2">
               <button
                 type="button"
@@ -131,7 +131,7 @@
 
           <!-- YouTube URL Input -->
           <div v-if="videoSourceType === 'youtube'">
-            <label class="block text-sm font-medium text-gray-700 mb-2">YouTube URL *</label>
+            <label class="block text-sm font-medium text-gray-300 mb-2">YouTube URL *</label>
             <input
               v-model="newFlask.video_url"
               type="text"
@@ -143,7 +143,7 @@
 
           <!-- File Upload Input -->
           <div v-if="videoSourceType === 'upload'">
-            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Video File *</label>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Upload Video File *</label>
             <div class="relative">
               <input
                 type="file"
@@ -174,7 +174,7 @@
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Description (optional)</label>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Description (optional)</label>
             <textarea
               v-model="newFlask.description"
               placeholder="What's this project about?"
@@ -190,7 +190,7 @@
               id="public"
               class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
-            <label for="public" class="text-sm text-gray-700 cursor-pointer">Make this Flask public</label>
+            <label for="public" class="text-sm text-gray-300 cursor-pointer">Make this Flask public</label>
           </div>
 
           <!-- Upload Progress Bar -->

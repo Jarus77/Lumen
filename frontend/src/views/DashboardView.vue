@@ -2,8 +2,8 @@
   <div class="max-w-7xl mx-auto px-4 py-8">
     <!-- Header -->
     <div class="mb-8">
-      <h2 class="text-3xl font-bold text-gray-900">My Flasks</h2>
-      <p class="text-gray-600 mt-2">Create and collaborate on video feedback</p>
+      <h2 class="text-3xl font-bold text-white">My Flasks</h2>
+      <p class="text-gray-400 mt-2">Create and collaborate on video feedback</p>
     </div>
 
     <!-- Loading State -->

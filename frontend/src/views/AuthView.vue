@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-gray-900 to-purple-900 px-4">
+  <div class="min-h-screen flex items-center justify-center px-4">
     <div class="max-w-md w-full">
       <!-- Logo -->
       <div class="text-center mb-8">
@@ -10,8 +10,8 @@
         <p class="text-gray-400">Video collaboration made simple</p>
       </div>
 
-      <!-- Auth Card -->
-      <div class="bg-gray-800 rounded-2xl shadow-2xl p-8">
+      <!-- Auth Card - Liquid Glass -->
+      <div class="glass glass-hover rounded-2xl p-8">
         <!-- Tabs -->
         <div class="flex gap-4 mb-6">
           <button
